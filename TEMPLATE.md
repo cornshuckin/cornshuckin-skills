@@ -1,6 +1,6 @@
 # Skill template
 
-Every skill lives at `src/skills/<name>/SKILL.md` and has the eight sections below, in this order. The first section is the paragraph under the title. The other seven are `##` headings. Someone who has read one skill knows where to find the same thing in every other.
+Every skill lives at `src/<plugin>/skills/<name>/SKILL.md` and has the eight sections below, in this order. The first section is the paragraph under the title. The other seven are `##` headings. Someone who has read one skill knows where to find the same thing in every other.
 
 Copy the skeleton, then replace each placeholder line.
 

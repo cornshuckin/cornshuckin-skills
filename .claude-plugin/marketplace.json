@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "pull-requests",
-      "source": "./src",
+      "source": "./src/pull-requests",
       "description": "Review a branch until it is clean, then open a pull request whose body records that review.",
       "category": "development"
     }
