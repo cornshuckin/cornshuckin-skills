@@ -1,0 +1,18 @@
+{
+  "name": "pull-requests",
+  "version": "0.0.0",
+  "description": "Review a branch until it is clean, then open a pull request whose body records that review.",
+  "author": {
+    "name": "cornshuckin",
+    "url": "https://github.com/cornshuckin"
+  },
+  "homepage": "https://github.com/cornshuckin/cornshuckin-skills",
+  "repository": "https://github.com/cornshuckin/cornshuckin-skills",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "code-review",
+    "pull-requests",
+    "skills"
+  ]
+}
