@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .tool-versions
+
+      - name: Enable Yarn
+        run: |
+          npm install -g corepack@latest
+          corepack enable
+
+      - name: Cache Yarn artifacts
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ~/.yarn/berry/cache
+          key: yarn-${{ runner.os }}-${{ hashFiles('yarn.lock') }}
+          restore-keys: yarn-${{ runner.os }}-
+
+      - name: Install Vale
+        run: |
+          version=$(awk '$1 == "vale" { print $2 }' .tool-versions)
+          base="https://github.com/errata-ai/vale/releases/download/v${version}"
+          tarball="vale_${version}_Linux_64-bit.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -fsSLO "$base/$tarball"
+          curl -fsSL "$base/vale_${version}_checksums.txt" | grep " $tarball\$" | sha256sum -c -
+          tar -xzf "$tarball" vale
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+
+      - run: yarn install --immutable
+      - run: yarn npm audit --all --recursive
+      - run: yarn verify
