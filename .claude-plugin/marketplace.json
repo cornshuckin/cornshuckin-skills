@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "cornshuckin",
+  "owner": {
+    "name": "cornshuckin",
+    "url": "https://github.com/cornshuckin"
+  },
+  "metadata": {
+    "description": "Claude Code skills for reviewing and opening pull requests."
+  },
+  "plugins": [
+    {
+      "name": "pull-requests",
+      "source": "./src/pull-requests",
+      "description": "Review a branch until it is clean, then open a pull request whose body records that review.",
+      "category": "development"
+    }
+  ]
+}

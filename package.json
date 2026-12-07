@@ -1,0 +1,25 @@
+{
+  "name": "cornshuckin-skills",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "yarn@4.18.0",
+  "scripts": {
+    "lint": "yarn lint:markdown && yarn lint:prose",
+    "lint:markdown": "markdownlint-cli2",
+    "lint:prose": "vale sync && vale --glob='!node_modules/**' .",
+    "validate": "utils/validate.sh",
+    "verify": "yarn validate && yarn lint"
+  },
+  "devDependencies": {
+    "@anthropic-ai/claude-code": "^2.1.337",
+    "markdownlint-cli2": "^0.24.2"
+  },
+  "dependenciesMeta": {
+    "@anthropic-ai/claude-code": {
+      "built": true
+    }
+  },
+  "resolutions": {
+    "katex": "^0.18.2"
+  }
+}

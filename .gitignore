@@ -1,0 +1,16 @@
+node_modules/
+
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+!.yarn/versions
+.pnp.*
+
+.vale/*
+!.vale/config/
+!.vale/Cornshuckin/
+
+.env
+.env.*
+!.env.example
