@@ -1,0 +1,11 @@
+extends: existence
+message: "'%s' is filler. Say what it does, specifically."
+level: error
+ignorecase: true
+tokens:
+  - comprehensive
+  - delve
+  - leverage
+  - robust
+  - seamless
+  - seamlessly
