@@ -1,4 +1,5 @@
 asdf
+[Cc]onfirmer
 cornshuckin
 Corepack
 markdownlint
