@@ -6,7 +6,7 @@ The ledger lives at `$(git rev-parse --git-common-dir)/review-pr/<commit>.md`, w
 ---
 commit: <full SHA reviewed>
 base: <full SHA of the merge-base>
-spec: <#number, or "none: <reason>">
+spec: "<#number, or none: reason>"
 ---
 
 **Round 1** (Standards and Spec, fresh agents, <short SHA>)
@@ -27,6 +27,7 @@ spec: <#number, or "none: <reason>">
 
 ## Rules
 
+- Quote the `spec` value: `spec: "#2"` or `spec: "none: no linked issue"`. Unquoted, YAML reads `#2` as a comment.
 - Record only the findings the confirmer kept.
 - With no spec, the round's heading says `(Standards only, fresh agent, <short SHA>)`.
 - A round with no confirmed findings replaces the table with one line: `No findings.`
